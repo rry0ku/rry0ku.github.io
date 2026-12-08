@@ -70,6 +70,61 @@ if (systemLightQuery.addEventListener) {
   systemLightQuery.addListener(handleSystemThemeChange);
 }
 
+// ---------- Mobile navigation menu ----------
+const menuToggle = document.getElementById("menuToggle");
+const mobileNav = document.getElementById("mobileNav");
+
+function setMenuOpen(open) {
+  if (!menuToggle || !mobileNav) return;
+  menuToggle.setAttribute("aria-expanded", String(open));
+  mobileNav.hidden = !open;
+}
+
+menuToggle?.addEventListener("click", () => {
+  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  setMenuOpen(!isOpen);
+});
+
+mobileNav?.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => setMenuOpen(false));
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menuToggle?.getAttribute("aria-expanded") === "true") {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
+});
+
+document.addEventListener("click", (e) => {
+  if (
+    menuToggle?.getAttribute("aria-expanded") === "true" &&
+    !menuToggle.contains(e.target) &&
+    !mobileNav?.contains(e.target)
+  ) {
+    setMenuOpen(false);
+  }
+});
+
+// ---------- Active nav section highlight (Scroll Spy) ----------
+const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"], .mobile-nav a[href^="#"]'));
+const spySections = ["about", "skills", "projects", "background"]
+  .map((id) => document.getElementById(id))
+  .filter(Boolean);
+
+if (spySections.length && typeof IntersectionObserver !== "undefined") {
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const activeHref = `#${entry.target.id}`;
+      navAnchors.forEach((a) => {
+        a.classList.toggle("active", a.getAttribute("href") === activeHref);
+      });
+    });
+  }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+  spySections.forEach((sec) => spyObserver.observe(sec));
+}
+
 // ---------- Scroll reveal ----------
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -80,6 +135,17 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+// ---------- Toast notification ----------
+const toastEl = document.getElementById("toast");
+let toastTimer = null;
+function showToast(message) {
+  if (!toastEl) return;
+  toastEl.textContent = message;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+}
 
 // ---------- Copy Discord handle ----------
 document.querySelectorAll(".contact-copy").forEach((btn) => {
@@ -94,32 +160,90 @@ document.querySelectorAll(".contact-copy").forEach((btn) => {
         label.textContent = `Copied: ${value}`;
         setTimeout(() => { label.textContent = original; }, 2000);
       }
+      showToast(`Copied Discord: ${value}`);
     } catch {
-      // Clipboard API unavailable in non-secure contexts
+      showToast(`Discord: ${value}`);
     }
   });
 });
 
-// ---------- Contact form (EmailJS with mailto fallback) ----------
-// Replace these three values with your EmailJS IDs to send directly without a mail client.
-const EMAILJS_PUBLIC_KEY = "";
-const EMAILJS_SERVICE_ID = "";
-const EMAILJS_TEMPLATE_ID = "";
+// ---------- Auto-updating GitHub stats (cached 6h) ----------
+(async function hydrateGitHubStats() {
+  const CACHE_KEY = "rry0ku_gh_stats_v1";
+  const CACHE_TTL = 6 * 60 * 60 * 1000;
+  const reposEl = document.getElementById("statRepos");
+  const starsEl = document.getElementById("statStars");
+  const velunaStarsEl = document.getElementById("velunaStars");
+  if (!reposEl && !starsEl && !velunaStarsEl) return;
+
+  function renderStats(data) {
+    if (!data) return;
+    if (reposEl && data.repos > 0) reposEl.textContent = `${data.repos}+`;
+    if (starsEl && data.stars > 0) starsEl.textContent = `${data.stars}+`;
+    if (velunaStarsEl && data.velunaStars > 0) velunaStarsEl.textContent = `${data.velunaStars}+`;
+  }
+
+  try {
+    const cachedRaw = localStorage.getItem(CACHE_KEY);
+    if (cachedRaw) {
+      const cached = JSON.parse(cachedRaw);
+      if (cached && Date.now() - cached.ts < CACHE_TTL) {
+        renderStats(cached);
+        return;
+      }
+    }
+  } catch {}
+
+  if (typeof fetch !== "function") return;
+
+  try {
+    const [userRes, userReposRes, orgReposRes] = await Promise.all([
+      fetch("https://api.github.com/users/rry0ku"),
+      fetch("https://api.github.com/users/rry0ku/repos?per_page=100"),
+      fetch("https://api.github.com/orgs/velunahq/repos?per_page=100")
+    ]);
+    if (!userRes.ok || !userReposRes.ok || !orgReposRes.ok) return;
+    const [user, userRepos, orgRepos] = await Promise.all([
+      userRes.json(),
+      userReposRes.json(),
+      orgReposRes.json()
+    ]);
+
+    const userStars = Array.isArray(userRepos)
+      ? userRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0)
+      : 0;
+    const orgStars = Array.isArray(orgRepos)
+      ? orgRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0)
+      : 0;
+    const velunaRepo = Array.isArray(orgRepos) ? orgRepos.find((r) => r.name === "veluna") : null;
+
+    const payload = {
+      ts: Date.now(),
+      repos: (user.public_repos || 0) + (Array.isArray(orgRepos) ? orgRepos.length : 0),
+      stars: userStars + orgStars,
+      velunaStars: velunaRepo?.stargazers_count || 0
+    };
+    renderStats(payload);
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(payload)); } catch {}
+  } catch {
+    // Keep fast static defaults when offline or rate-limited
+  }
+})();
+
+// ---------- Contact form (Web3Forms / Formspree with mailto fallback) ----------
+// Option A: Paste a free Web3Forms access key (https://web3forms.com)
+const WEB3FORMS_ACCESS_KEY = "";
+// Option B: Or paste a Formspree endpoint (e.g. "https://formspree.io/f/xxxxxxxx")
+const FORMSPREE_ENDPOINT = "";
 const CONTACT_EMAIL = "ishmeet.cybersec@gmail.com";
-
-const emailJsConfigured = Boolean(
-  EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && typeof emailjs !== "undefined"
-);
-
-if (emailJsConfigured) {
-  emailjs.init(EMAILJS_PUBLIC_KEY);
-}
 
 const contactForm = document.getElementById("contactForm");
 contactForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const form = e.target;
+  if (form.botcheck?.checked) return;
+
   const submitBtn = form.querySelector('button[type="submit"]');
   const originalText = submitBtn.textContent;
   const statusEl = document.getElementById("formStatus");
@@ -129,7 +253,7 @@ contactForm?.addEventListener("submit", async (e) => {
   const topic = form.project_type.value;
   const message = form.message.value.trim();
 
-  if (!emailJsConfigured) {
+  if (!WEB3FORMS_ACCESS_KEY && !FORMSPREE_ENDPOINT) {
     const subject = encodeURIComponent(`[Portfolio] ${topic} — from ${name}`);
     const body = encodeURIComponent(`From: ${name} (${email})\nTopic: ${topic}\n\n${message}`);
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
@@ -145,20 +269,36 @@ contactForm?.addEventListener("submit", async (e) => {
   statusEl.className = "form-status";
 
   try {
-    const response = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-      from_name: name,
-      from_email: email,
-      project_type: topic,
-      message
-    });
+    let response;
+    if (WEB3FORMS_ACCESS_KEY) {
+      response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `[Portfolio] ${topic} — from ${name}`,
+          name,
+          email,
+          topic,
+          message
+        })
+      });
+    } else {
+      response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ name, email, topic, message })
+      });
+    }
 
-    if (response.status === 200) {
+    if (response.ok) {
       statusEl.textContent = "Message sent successfully.";
       statusEl.className = "form-status success show";
       form.reset();
+      showToast("Message sent");
       setTimeout(() => { statusEl.className = "form-status success"; }, 6000);
     } else {
-      throw new Error("EmailJS returned non-200 status");
+      throw new Error("Form submission failed");
     }
   } catch {
     statusEl.textContent = `Could not send automatically. Email ${CONTACT_EMAIL} directly.`;
