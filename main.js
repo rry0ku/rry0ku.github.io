@@ -147,22 +147,23 @@ function showToast(message) {
   toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
 }
 
-// ---------- Copy Discord handle ----------
+// ---------- Copy to clipboard (Email & Discord) ----------
 document.querySelectorAll(".contact-copy").forEach((btn) => {
   btn.addEventListener("click", async () => {
     const value = btn.getAttribute("data-copy");
+    const kind = btn.getAttribute("data-copy-label") || "Discord";
     if (!value) return;
     try {
       await navigator.clipboard.writeText(value);
       const label = btn.querySelector(".copy-label");
       if (label) {
         const original = label.textContent;
-        label.textContent = `Copied: ${value}`;
+        label.textContent = kind === "Email" ? "Copied" : `Copied: ${value}`;
         setTimeout(() => { label.textContent = original; }, 2000);
       }
-      showToast(`Copied Discord: ${value}`);
+      showToast(`Copied ${kind}: ${value}`);
     } catch {
-      showToast(`Discord: ${value}`);
+      showToast(`${kind}: ${value}`);
     }
   });
 });
@@ -231,9 +232,7 @@ document.querySelectorAll(".contact-copy").forEach((btn) => {
 })();
 
 // ---------- Contact form (Web3Forms / Formspree with mailto fallback) ----------
-// Option A: Paste a free Web3Forms access key (https://web3forms.com)
-const WEB3FORMS_ACCESS_KEY = "";
-// Option B: Or paste a Formspree endpoint (e.g. "https://formspree.io/f/xxxxxxxx")
+const WEB3FORMS_ACCESS_KEY = "ac207ccb-3583-4b95-ac71-416df7152191";
 const FORMSPREE_ENDPOINT = "";
 const CONTACT_EMAIL = "ishmeet.cybersec@gmail.com";
 
@@ -276,30 +275,35 @@ contactForm?.addEventListener("submit", async (e) => {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
+          from_name: "rry0ku Portfolio",
           subject: `[Portfolio] ${topic} — from ${name}`,
+          replyto: email,
           name,
           email,
           topic,
           message
         })
       });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Form submission failed");
+      }
     } else {
       response = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ name, email, topic, message })
       });
+      if (!response.ok) {
+        throw new Error("Form submission failed");
+      }
     }
 
-    if (response.ok) {
-      statusEl.textContent = "Message sent successfully.";
-      statusEl.className = "form-status success show";
-      form.reset();
-      showToast("Message sent");
-      setTimeout(() => { statusEl.className = "form-status success"; }, 6000);
-    } else {
-      throw new Error("Form submission failed");
-    }
+    statusEl.textContent = "Message sent successfully.";
+    statusEl.className = "form-status success show";
+    form.reset();
+    showToast("Message sent");
+    setTimeout(() => { statusEl.className = "form-status success"; }, 6000);
   } catch {
     statusEl.textContent = `Could not send automatically. Email ${CONTACT_EMAIL} directly.`;
     statusEl.className = "form-status error show";

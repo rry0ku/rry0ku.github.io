@@ -315,6 +315,33 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
   flex-wrap: wrap;
   gap: 10px;
 }
+.projects-more {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+.more-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 3px;
+  transition: color .15s, border-color .15s;
+}
+.more-link:hover {
+  color: var(--accent-text);
+  border-color: var(--border-strong);
+}
+.inline-link {
+  color: var(--text);
+  border-bottom: 1px solid var(--border-strong);
+  transition: color .15s;
+}
+.inline-link:hover {
+  color: var(--accent-text);
+}
 
 /* ---------- Background ---------- */
 .experience { padding: 80px 24px; }
@@ -350,12 +377,44 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: 80px 24px; }
 .contact h2 { font-size: 40px; margin-bottom: 24px; }
 .contact-info { margin-top: 36px; display: flex; flex-direction: column; gap: 14px; }
+.contact-row-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 .contact-row {
   display: flex; align-items: center; gap: 12px; font-size: 14px;
   background: transparent; border: none; padding: 0; color: inherit;
   font-family: var(--font-mono); cursor: pointer; text-align: left;
 }
 .contact-row:hover { color: var(--accent-text); }
+.copy-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.copy-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--accent-text);
+}
+[data-theme="light"] .copy-chip {
+  background: var(--surface);
+  border-color: #141414;
+  color: #141414;
+}
+[data-theme="light"] .copy-chip:hover {
+  background: #141414;
+  color: var(--accent);
+}
 .icon-box {
   width: 34px; height: 34px; display: grid; place-items: center;
   background: var(--bg-alt); border: 1px solid var(--border); flex-shrink: 0;
