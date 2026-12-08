@@ -305,9 +305,8 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
   display: flex;
   flex-direction: column;
   gap: 16px;
-  transition: background .15s, transform .15s, box-shadow .15s;
+  transition: background .16s ease, transform .16s ease, box-shadow .16s ease, border-color .16s ease;
 }
-.project-card:hover { background: var(--bg-alt); }
 .project-top {
   display: flex;
   align-items: center;
@@ -374,9 +373,8 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
   padding: 24px;
   display: flex;
   flex-direction: column;
-  transition: background .15s, transform .15s, box-shadow .15s;
+  transition: background .16s ease, transform .16s ease, box-shadow .16s ease, border-color .16s ease;
 }
-.exp-card:hover { background: var(--bg-alt); }
 .exp-head {
   display: flex;
   align-items: center;
@@ -591,46 +589,55 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
   box-shadow: 3px 3px 0 var(--accent);
 }
 
-/* ---------- Theme-specific card hover effects ---------- */
-@media (hover: hover) {
+/* ---------- Theme-specific card interactions (Desktop · Keyboard · Touch) ---------- */
+.panel, .feature-card, .project-card, .exp-card, .hero-highlight, .pill, .btn, .copy-chip {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Desktop & trackpad hover + keyboard focus-within */
+@media (hover: hover) and (pointer: fine) {
   /* Dark mode: crisp lime brutalist offset shadow & surface lift */
   [data-theme="dark"] .panel-outline:hover,
   [data-theme="dark"] .project-card:hover,
-  [data-theme="dark"] .exp-card:hover {
+  [data-theme="dark"] .project-card:focus-within,
+  [data-theme="dark"] .exp-card:hover,
+  [data-theme="dark"] .exp-card:focus-within {
     background: #1a1a1a;
-    transform: translate(-3px, -3px);
+    transform: translate3d(-3px, -3px, 0);
     box-shadow: 5px 5px 0 var(--accent);
   }
   [data-theme="dark"] .panel-solid:hover {
-    transform: translate(-3px, -3px);
+    transform: translate3d(-3px, -3px, 0);
     box-shadow: 5px 5px 0 #f2f2f2;
   }
   [data-theme="dark"] .feature-card:hover {
     background: #1a1a1a;
     border-color: var(--accent);
-    transform: translate(-3px, -3px);
+    transform: translate3d(-3px, -3px, 0);
     box-shadow: 4px 4px 0 rgba(198, 241, 53, 0.35);
   }
   [data-theme="dark"] .feature-card:hover .feature-icon {
-    transform: translate(2px, -2px);
+    transform: translate3d(2px, -2px, 0);
   }
-  [data-theme="dark"] .hero-highlight:hover {
+  [data-theme="dark"] .hero-highlight:hover,
+  [data-theme="dark"] .hero-highlight:focus-visible {
     background: #202020;
     border-color: var(--accent);
-    transform: translate(-2px, -2px);
+    transform: translate3d(-2px, -2px, 0);
     box-shadow: 4px 4px 0 var(--accent);
   }
-  [data-theme="dark"] .project-card:hover .project-index {
+  [data-theme="dark"] .project-card:hover .project-index,
+  [data-theme="dark"] .project-card:focus-within .project-index {
     color: var(--accent);
   }
   [data-theme="dark"] .pill:hover {
     border-color: var(--accent);
     color: var(--accent);
-    transform: translateY(-2px);
+    transform: translate3d(0, -2px, 0);
   }
   [data-theme="dark"] .pill-fill:hover {
     color: #141414;
-    transform: translate(-2px, -2px);
+    transform: translate3d(-2px, -2px, 0);
     box-shadow: 3px 3px 0 #f2f2f2;
   }
 
@@ -638,46 +645,81 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
   [data-theme="light"] .panel-outline:hover,
   [data-theme="light"] .feature-card:hover,
   [data-theme="light"] .project-card:hover,
-  [data-theme="light"] .exp-card:hover {
+  [data-theme="light"] .project-card:focus-within,
+  [data-theme="light"] .exp-card:hover,
+  [data-theme="light"] .exp-card:focus-within {
     background: var(--surface);
-    transform: translate(-3px, -3px);
+    transform: translate3d(-3px, -3px, 0);
     box-shadow: 6px 6px 0 #141414;
   }
   [data-theme="light"] .panel-solid:hover {
-    transform: translate(-3px, -3px);
+    transform: translate3d(-3px, -3px, 0);
     box-shadow: 7px 7px 0 #141414;
   }
   [data-theme="light"] .feature-card:hover .feature-icon {
     background: #141414;
     color: var(--accent);
-    transform: translate(2px, -2px);
+    transform: translate3d(2px, -2px, 0);
   }
-  [data-theme="light"] .hero-highlight:hover {
+  [data-theme="light"] .hero-highlight:hover,
+  [data-theme="light"] .hero-highlight:focus-visible {
     background: #ffffff;
-    transform: translate(-2px, -2px);
+    transform: translate3d(-2px, -2px, 0);
     box-shadow: 5px 5px 0 #141414;
   }
-  [data-theme="light"] .project-card:hover .project-index {
+  [data-theme="light"] .project-card:hover .project-index,
+  [data-theme="light"] .project-card:focus-within .project-index {
     color: var(--accent-text);
     font-weight: 700;
   }
   [data-theme="light"] .pill:hover {
     background: var(--accent);
     color: #141414;
-    transform: translate(-1px, -1px);
+    transform: translate3d(-1px, -1px, 0);
     box-shadow: 2px 2px 0 #141414;
   }
   [data-theme="light"] .pill-fill:hover {
-    transform: translate(-2px, -2px);
+    transform: translate3d(-2px, -2px, 0);
     box-shadow: 3px 3px 0 #141414;
+  }
+}
+
+/* Touch devices (phones & tablets): crisp mechanical press feedback without sticky hover */
+@media (hover: none), (pointer: coarse) {
+  [data-theme="dark"] .project-card:active,
+  [data-theme="dark"] .exp-card:active,
+  [data-theme="dark"] .feature-card:active,
+  [data-theme="dark"] .panel-outline:active,
+  [data-theme="dark"] .hero-highlight:active {
+    background: #1c1c1c;
+    border-color: var(--accent);
+    transform: translate3d(1px, 1px, 0);
+  }
+  [data-theme="dark"] .panel-solid:active,
+  [data-theme="dark"] .btn:active {
+    transform: translate3d(1px, 1px, 0);
+  }
+
+  [data-theme="light"] .project-card:active,
+  [data-theme="light"] .exp-card:active,
+  [data-theme="light"] .feature-card:active,
+  [data-theme="light"] .panel-outline:active,
+  [data-theme="light"] .panel-solid:active,
+  [data-theme="light"] .hero-highlight:active {
+    transform: translate3d(2px, 2px, 0);
+    box-shadow: 1px 1px 0 #141414;
+  }
+  [data-theme="light"] .btn:active {
+    transform: translate3d(1px, 1px, 0);
+    box-shadow: 1px 1px 0 #141414;
   }
 }
 
 /* ---------- Toast ---------- */
 .toast {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
   z-index: 1100;
   padding: 10px 16px;
   border: 2px solid var(--accent);
@@ -701,13 +743,23 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
 .reveal.visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .panel:hover, .feature-card:hover, .project-card:hover, .exp-card:hover, .hero-highlight:hover, .pill:hover { transform: none !important; }
+  .panel, .feature-card, .project-card, .exp-card, .hero-highlight, .pill, .btn, .feature-icon { transition: none !important; }
+  .panel:hover, .panel:active, .feature-card:hover, .feature-card:active,
+  .project-card:hover, .project-card:active, .project-card:focus-within,
+  .exp-card:hover, .exp-card:active, .exp-card:focus-within,
+  .hero-highlight:hover, .hero-highlight:active, .pill:hover, .btn:active { transform: none !important; }
   html { scroll-behavior: auto; }
 }
 
-/* ---------- Responsive ---------- */
+/* ---------- Responsive (Tablet · Small Laptop · Mobile) ---------- */
+@media (max-width: 1024px) {
+  .exp-grid { grid-template-columns: repeat(2, 1fr); }
+  .exp-grid .exp-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
 @media (max-width: 860px) {
   .hero, .about-grid, .projects-grid, .exp-grid, .contact, .form-row { grid-template-columns: 1fr; }
+  .exp-grid .exp-card:last-child:nth-child(odd) { grid-column: auto; }
   .hero { padding: 48px 20px; gap: 28px; }
   .about, .skills, .projects, .experience, .contact { padding: 56px 20px; }
   .hero-canvas { height: 228px; }
@@ -717,7 +769,7 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
 }
 
 @media (max-width: 540px) {
-  .container { padding: 0 16px; }
+  .container { padding: 0 max(16px, env(safe-area-inset-left)) 0 max(16px, env(safe-area-inset-right)); }
   .nav-inner { padding: 12px 16px; }
   .hero { padding: 36px 16px; }
   .about, .skills, .projects, .experience, .contact { padding: 48px 16px; }
@@ -733,5 +785,6 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
   .hl-text { font-size: 11.5px; }
   .panel, .feature-card, .project-card, .exp-card, .contact-form { padding: 20px; }
   .contact-form input, .contact-form select, .contact-form textarea { font-size: 16px; }
+  .footer { padding: 28px 0 calc(28px + env(safe-area-inset-bottom)); }
   .footer-inner { justify-content: center; text-align: center; }
 }
