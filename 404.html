@@ -2,217 +2,256 @@
 <html lang="en" data-theme="dark">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark light">
-    <meta name="robots" content="noindex">
-    <title>404 — Ishmeet</title>
-    <script>
-        (function () {
-            var saved = null;
-            try { saved = localStorage.getItem("theme"); } catch (e) {}
-            var osTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-            document.documentElement.setAttribute("data-theme", saved || osTheme);
-        })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141414'/%3E%3Cpath d='M16 25 H48 L45.5 47.5 C45 50.5 43.2 52 40.5 52 L34.5 50.5' fill='none' stroke='%23c6f135' stroke-width='6.2' stroke-linecap='square'/%3E%3Cpath d='M32.5 13 C32 28 28 42 15.5 52' fill='none' stroke='%23c6f135' stroke-width='6.2' stroke-linecap='square'/%3E%3C/svg%3E">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #141414;
-            --border: #2a2a2a;
-            --border-strong: #c6f135;
-            --text: #f2f2f2;
-            --text-dim: #8c8c8c;
-            --accent: #c6f135;
-            --accent-text: #c6f135;
-        }
-        [data-theme="light"] {
-            --bg: #f4f4ee;
-            --border: #c8c8be;
-            --border-strong: #141414;
-            --text: #121212;
-            --text-dim: #555550;
-            --accent: #c6f135;
-            --accent-text: #3f5700;
-        }
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            background: var(--bg);
-            color: var(--text);
-            font-family: 'JetBrains Mono', monospace;
-        }
-        a { color: inherit; text-decoration: none; }
-        :focus-visible { outline: 2px solid var(--border-strong); outline-offset: 3px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="noindex">
+  <title>404</title>
+  <script>
+    (function () {
+      var saved = null;
+      try {saved = localStorage.getItem("theme");} catch (e) { }
+      var osTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", saved || osTheme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141414'/%3E%3Cpath d='M16 25 H48 L45.5 47.5 C45 50.5 43.2 52 40.5 52 L34.5 50.5' fill='none' stroke='%23c6f135' stroke-width='6.2' stroke-linecap='square'/%3E%3Cpath d='M32.5 13 C32 28 28 42 15.5 52' fill='none' stroke='%23c6f135' stroke-width='6.2' stroke-linecap='square'/%3E%3C/svg%3E">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #141414;
+      --border: #2a2a2a;
+      --border-strong: #c6f135;
+      --text: #f2f2f2;
+      --text-dim: #8c8c8c;
+      --accent: #c6f135;
+      --accent-text: #c6f135;
+    }
 
-        .wrap {
-            width: 100%;
-            max-width: 1160px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-        header {
-            border-bottom: 1px solid var(--border);
-        }
-        [data-theme="light"] header {
-            border-bottom: 2px solid #141414;
-        }
-        .bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 0;
-        }
-        .logo svg {
-            display: block;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-        }
-        .bar-note {
-            font-size: 12px;
-            color: var(--text-dim);
-            letter-spacing: .06em;
-        }
+    [data-theme="light"] {
+      --bg: #f4f4ee;
+      --border: #c8c8be;
+      --border-strong: #141414;
+      --text: #121212;
+      --text-dim: #555550;
+      --accent: #c6f135;
+      --accent-text: #3f5700;
+    }
 
-        main {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            padding: 64px 0 88px;
-        }
-        .num {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            font-size: clamp(96px, 22vw, 220px);
-            line-height: 0.88;
-            letter-spacing: -0.04em;
-            font-variant-numeric: tabular-nums;
-            margin: 0 0 28px;
-            user-select: none;
-        }
-        .num .d { display: inline-block; min-width: 0.62em; }
-        .num .mid { color: var(--accent-text); }
-        .row {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 32px;
-            flex-wrap: wrap;
-            padding-top: 24px;
-            border-top: 1px solid var(--border);
-        }
-        [data-theme="light"] .row {
-            border-top: 2px solid #141414;
-        }
-        .msg p {
-            margin: 0;
-            font-size: 15px;
-            line-height: 1.6;
-        }
-        .path {
-            margin-top: 6px !important;
-            font-size: 13px !important;
-            color: var(--text-dim);
-            word-break: break-all;
-        }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 11px 20px;
-            border: 2px solid var(--border-strong);
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: .04em;
-            text-transform: uppercase;
-            transition: background .15s, color .15s, filter .15s;
-        }
-        .btn:hover {
-            background: var(--accent);
-            color: #141414;
-            border-color: var(--border-strong);
-        }
-        [data-theme="light"] .btn:hover {
-            background: #141414;
-            color: var(--accent);
-        }
-    </style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--border-strong);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+    }
+
+    [data-theme="light"] header {
+      border-bottom: 2px solid #141414;
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .logo svg {
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .bar-note {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: .06em;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 64px 0 88px;
+    }
+
+    .num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(96px, 22vw, 220px);
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      margin: 0 0 28px;
+      user-select: none;
+    }
+
+    .num .d {
+      display: inline-block;
+      min-width: 0.62em;
+    }
+
+    .num .mid {
+      color: var(--accent-text);
+    }
+
+    .row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    [data-theme="light"] .row {
+      border-top: 2px solid #141414;
+    }
+
+    .msg p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .path {
+      margin-top: 6px !important;
+      font-size: 13px !important;
+      color: var(--text-dim);
+      word-break: break-all;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border: 2px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      transition: background .15s, color .15s, filter .15s;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: #141414;
+      border-color: var(--border-strong);
+    }
+
+    [data-theme="light"] .btn:hover {
+      background: #141414;
+      color: var(--accent);
+    }
+  </style>
 </head>
 
 <body>
-    <header>
-        <div class="wrap bar">
-            <a id="homeLogo" href="/" class="logo" aria-label="Ishmeet home">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
-                    <rect width="64" height="64" rx="12" fill="#141414"/>
-                    <path d="M16 25 H48 L45.5 47.5 C45 50.5 43.2 52 40.5 52 L34.5 50.5" fill="none" stroke="#c6f135" stroke-width="6.2" stroke-linecap="square" stroke-linejoin="miter"/>
-                    <path d="M32.5 13 C32 28 28 42 15.5 52" fill="none" stroke="#c6f135" stroke-width="6.2" stroke-linecap="square"/>
-                </svg>
-            </a>
-            <span class="bar-note">rry0ku.github.io</span>
+  <header>
+    <div class="wrap bar">
+      <a id="homeLogo" href="/" class="logo" aria-label="Ishmeet home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+          <rect width="64" height="64" rx="12" fill="#141414" />
+          <path d="M16 25 H48 L45.5 47.5 C45 50.5 43.2 52 40.5 52 L34.5 50.5" fill="none" stroke="#c6f135"
+            stroke-width="6.2" stroke-linecap="square" stroke-linejoin="miter" />
+          <path d="M32.5 13 C32 28 28 42 15.5 52" fill="none" stroke="#c6f135" stroke-width="6.2"
+            stroke-linecap="square" />
+        </svg>
+      </a>
+      <span class="bar-note">rry0ku.github.io</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1 class="num" id="code404" aria-label="404"><span class="d" data-target="4">4</span><span class="d mid"
+          data-target="0">0</span><span class="d" data-target="4">4</span></h1>
+      <div class="row">
+        <div class="msg">
+          <p>Nothing here.</p>
+          <p class="path" id="missingPath"></p>
         </div>
-    </header>
+        <a id="homeBtn" href="/" class="btn">← Back home</a>
+      </div>
+    </div>
+  </main>
 
-    <main>
-        <div class="wrap">
-            <h1 class="num" id="code404" aria-label="404"><span class="d" data-target="4">4</span><span class="d mid" data-target="0">0</span><span class="d" data-target="4">4</span></h1>
-            <div class="row">
-                <div class="msg">
-                    <p>Nothing here.</p>
-                    <p class="path" id="missingPath"></p>
-                </div>
-                <a id="homeBtn" href="/" class="btn">← Back home</a>
-            </div>
-        </div>
-    </main>
+  <script>
+    (function () {
+      var isFile = window.location.protocol === "file:";
+      var homeHref = isFile ? "index.html" : "/";
+      document.getElementById("homeLogo").href = homeHref;
+      document.getElementById("homeBtn").href = homeHref;
+      if (!isFile && window.location.pathname) {
+        document.getElementById("missingPath").textContent = window.location.pathname;
+      }
 
-    <script>
-        (function () {
-            var isFile = window.location.protocol === "file:";
-            var homeHref = isFile ? "index.html" : "/";
-            document.getElementById("homeLogo").href = homeHref;
-            document.getElementById("homeBtn").href = homeHref;
-            if (!isFile && window.location.pathname) {
-                document.getElementById("missingPath").textContent = window.location.pathname;
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var digits = document.querySelectorAll("#code404 .d");
+      if (reduced || !digits.length) return;
+
+      var charset = "0123456789ABCDEF#?/";
+      var lockTimes = [340, 520, 700];
+      var start = performance.now();
+      var lastSwap = 0;
+
+      function step(now) {
+        var elapsed = now - start;
+        var allLocked = true;
+        var shouldSwap = now - lastSwap >= 42;
+        if (shouldSwap) lastSwap = now;
+
+        for (var i = 0; i < digits.length; i++) {
+          if (elapsed >= lockTimes[i]) {
+            digits[i].textContent = digits[i].getAttribute("data-target");
+          } else {
+            allLocked = false;
+            if (shouldSwap) {
+              digits[i].textContent = charset[Math.floor(Math.random() * charset.length)];
             }
+          }
+        }
+        if (!allLocked) requestAnimationFrame(step);
+      }
 
-            var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            var digits = document.querySelectorAll("#code404 .d");
-            if (reduced || !digits.length) return;
-
-            var charset = "0123456789ABCDEF#?/";
-            var lockTimes = [340, 520, 700];
-            var start = performance.now();
-            var lastSwap = 0;
-
-            function step(now) {
-                var elapsed = now - start;
-                var allLocked = true;
-                var shouldSwap = now - lastSwap >= 42;
-                if (shouldSwap) lastSwap = now;
-
-                for (var i = 0; i < digits.length; i++) {
-                    if (elapsed >= lockTimes[i]) {
-                        digits[i].textContent = digits[i].getAttribute("data-target");
-                    } else {
-                        allLocked = false;
-                        if (shouldSwap) {
-                            digits[i].textContent = charset[Math.floor(Math.random() * charset.length)];
-                        }
-                    }
-                }
-                if (!allLocked) requestAnimationFrame(step);
-            }
-
-            requestAnimationFrame(step);
-        })();
-    </script>
+      requestAnimationFrame(step);
+    })();
+  </script>
 </body>
 
 </html>
