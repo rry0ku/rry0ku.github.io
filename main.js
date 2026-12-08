@@ -237,6 +237,18 @@ const FORMSPREE_ENDPOINT = "";
 const CONTACT_EMAIL = "ishmeet.cybersec@gmail.com";
 
 const contactForm = document.getElementById("contactForm");
+const messageField = contactForm?.querySelector('textarea[name="message"]');
+if (messageField) {
+  const autoSize = () => {
+    messageField.style.height = "auto";
+    messageField.style.height = Math.min(messageField.scrollHeight, 240) + "px";
+  };
+  messageField.addEventListener("input", autoSize);
+  contactForm.addEventListener("reset", () => {
+    requestAnimationFrame(() => { messageField.style.height = ""; });
+  });
+}
+
 contactForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
 

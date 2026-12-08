@@ -1,6 +1,6 @@
 # Ishmeet (rry0ku)
 
-> Cybersecurity student focused on Linux, computer networking, security tooling, and offline-first software. Creator and maintainer of Veluna (VelunaHQ).
+> Cybersecurity student focused on Linux, computer networking, security tooling, and offline-first software. Developer and maintainer of Veluna (VelunaHQ).
 
 - Website: https://rry0ku.github.io/
 - GitHub: https://github.com/rry0ku
@@ -19,7 +19,7 @@ Ishmeet (online handle: rry0ku) is a B.Tech Cybersecurity student (2025 — Pres
 - Website: https://velunahq.github.io/
 - Source Code: https://github.com/velunahq/veluna
 - Android Companion: https://github.com/velunahq/veluna-android
-- Creator / Maintainer: Ishmeet (rry0ku)
+- Developer / Maintainer: Ishmeet (rry0ku)
 - Summary: Ad-free, zero-telemetry desktop music player built in Rust with a native libmpv audio pipeline, offline downloads, synchronized lyrics, a local SQLite library, and Discord Rich Presence. Over 2,500+ downloads and 74+ GitHub stars.
 
 ## Other Featured Open-Source Projects

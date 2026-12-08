@@ -32,7 +32,16 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; overflow-x: clip; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) var(--bg);
+}
+html::-webkit-scrollbar { width: 8px; }
+html::-webkit-scrollbar-track { background: var(--bg); }
+html::-webkit-scrollbar-thumb { background: var(--border); }
+html::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
 body {
   margin: 0;
   background: var(--bg);
@@ -426,6 +435,24 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
   background: var(--bg-alt); border: 1px solid var(--border); color: var(--text);
   padding: 10px 12px; font-family: var(--font-mono); font-size: 14px;
 }
+.contact-form textarea {
+  resize: none;
+  min-height: 112px;
+  max-height: 240px;
+  line-height: 1.55;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--bg);
+}
+.contact-form textarea::-webkit-scrollbar { width: 6px; }
+.contact-form textarea::-webkit-scrollbar-track { background: var(--bg); }
+.contact-form textarea::-webkit-scrollbar-thumb { background: var(--border); }
+.contact-form textarea::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+[data-theme="light"] .contact-form textarea {
+  scrollbar-color: #141414 var(--bg-alt);
+}
+[data-theme="light"] .contact-form textarea::-webkit-scrollbar-track { background: var(--bg-alt); }
+[data-theme="light"] .contact-form textarea::-webkit-scrollbar-thumb { background: #141414; }
 .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
   outline: none;
   border-color: var(--accent);
