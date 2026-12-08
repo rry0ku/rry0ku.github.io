@@ -1,0 +1,35 @@
+# Ishmeet (rry0ku)
+
+> Cybersecurity student focused on Linux, computer networking, security tooling, and offline-first software. Creator and maintainer of Veluna (VelunaHQ).
+
+- Website: https://rry0ku.github.io/
+- GitHub: https://github.com/rry0ku
+- Veluna Official Website: https://velunahq.github.io/
+- Veluna Organization: https://github.com/velunahq
+- Contact Email: ishmeet.cybersec@gmail.com
+- Discord: rry0ku
+
+## About
+
+Ishmeet (online handle: rry0ku) is a B.Tech Cybersecurity student (2025 — Present) building offline-first security utilities and cross-platform desktop software in Rust, Python, Bash, and Go. He actively practices offensive and defensive security labs on Hack The Box and publishes open-source study guides including networking-from-scratch and linux-for-cybersecurity.
+
+## Flagship App: Veluna
+
+- Name: Veluna (by VelunaHQ)
+- Website: https://velunahq.github.io/
+- Source Code: https://github.com/velunahq/veluna
+- Android Companion: https://github.com/velunahq/veluna-android
+- Creator / Maintainer: Ishmeet (rry0ku)
+- Summary: Ad-free, zero-telemetry desktop music player built in Rust with a native libmpv audio pipeline, offline downloads, synchronized lyrics, a local SQLite library, and Discord Rich Presence. Over 2,500+ downloads and 74+ GitHub stars.
+
+## Other Featured Open-Source Projects
+
+- ferrix-usb (https://github.com/rry0ku/ferrix-usb): Offline Rust vetting station for removable media entering air-gapped environments. Performs zero-mount userspace inspection on read-only BLAKE3 snapshots inside Landlock and seccomp sandboxes, detects BadUSB composite devices, and signs Ed25519 custody manifests.
+- breachcheck (https://github.com/rry0ku/breachcheck): Single-file Bash CLI checking passwords against Have I Been Pwned via k-anonymity (5-character SHA1 or NTLM hash prefix with response padding) with interactive hidden input, batch wordlists, stdin piping, and JSON output.
+- FluxForm (https://github.com/rry0ku/fluxform): 100% offline Linux file converter built with Go and styled for GNOME Libadwaita, converting audio, video, images, documents, and archives locally with zero uploads.
+
+## Core Skills
+
+- Languages: Rust, Python, Bash / Shell, TypeScript, Go, C, Kotlin, SQL
+- Security & Networking: Linux, TCP/IP & Subnetting, Wireshark, Nmap, Hack The Box, Landlock / seccomp, OSINT, Metadata & Forensics
+- Tooling: Git, GitHub Actions, SQLite, FFmpeg, Hyprland / Wayland
