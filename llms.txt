@@ -2,34 +2,29 @@
 
 > Cybersecurity student focused on Linux, computer networking, security tooling, and offline-first software. Developer and maintainer of Veluna (VelunaHQ).
 
-- Website: https://rry0ku.github.io/
-- GitHub: https://github.com/rry0ku
-- Veluna Official Website: https://velunahq.github.io/
-- Veluna Organization: https://github.com/velunahq
-- Contact Email: ishmeet.cybersec@gmail.com
-- Discord: rry0ku
+Ishmeet (online handle: rry0ku) is a B.Tech Cybersecurity student (2025 — Present) building offline-first security utilities and cross-platform desktop software in Rust, Python, Bash, and Go. He practices offensive and defensive security labs on Hack The Box and publishes open-source cybersecurity study guides.
 
-## About
+## Portfolio & Profiles
 
-Ishmeet (online handle: rry0ku) is a B.Tech Cybersecurity student (2025 — Present) building offline-first security utilities and cross-platform desktop software in Rust, Python, Bash, and Go. He actively practices offensive and defensive security labs on Hack The Box and publishes open-source study guides including networking-from-scratch and linux-for-cybersecurity.
+- [Portfolio Homepage](https://rry0ku.github.io/): Personal portfolio of Ishmeet (rry0ku) covering skills, projects, background, and contact details.
+- [GitHub Profile (@rry0ku)](https://github.com/rry0ku): 35+ open-source repositories across Rust, Python, Bash, Go, and Linux security tooling.
+- [VelunaHQ Organization](https://github.com/velunahq): Open-source organization behind the Veluna music player ecosystem.
 
-## Flagship App: Veluna
+## Flagship Project: Veluna
 
-- Name: Veluna (by VelunaHQ)
-- Website: https://velunahq.github.io/
-- Source Code: https://github.com/velunahq/veluna
-- Android Companion: https://github.com/velunahq/veluna-android
-- Developer / Maintainer: Ishmeet (rry0ku)
-- Summary: Ad-free, zero-telemetry desktop music player built in Rust with a native libmpv audio pipeline, offline downloads, synchronized lyrics, a local SQLite library, and Discord Rich Presence. Over 2,500+ downloads and 74+ GitHub stars.
+- [Veluna Official Website](https://velunahq.github.io/): Official download and landing page for Veluna — an ad-free, zero-telemetry desktop music player built in Rust with 2,500+ downloads.
+- [Veluna Source Code](https://github.com/velunahq/veluna): Cross-platform Rust desktop music player with native libmpv playback, offline downloads, synced lyrics, local SQLite library, and Discord Rich Presence (74+ GitHub stars).
+- [Veluna Android](https://github.com/velunahq/veluna-android): Native Kotlin Android companion application for Veluna.
 
-## Other Featured Open-Source Projects
+## Security & Linux Projects
 
-- ferrix-usb (https://github.com/rry0ku/ferrix-usb): Offline Rust vetting station for removable media entering air-gapped environments. Performs zero-mount userspace inspection on read-only BLAKE3 snapshots inside Landlock and seccomp sandboxes, detects BadUSB composite devices, and signs Ed25519 custody manifests.
-- breachcheck (https://github.com/rry0ku/breachcheck): Single-file Bash CLI checking passwords against Have I Been Pwned via k-anonymity (5-character SHA1 or NTLM hash prefix with response padding) with interactive hidden input, batch wordlists, stdin piping, and JSON output.
-- FluxForm (https://github.com/rry0ku/fluxform): 100% offline Linux file converter built with Go and styled for GNOME Libadwaita, converting audio, video, images, documents, and archives locally with zero uploads.
+- [ferrix-usb](https://github.com/rry0ku/ferrix-usb): Offline Rust vetting station for removable media entering air-gapped environments with zero-mount userspace FAT/exFAT inspection, Landlock/seccomp sandboxing, BadUSB detection, and Ed25519 custody manifests.
+- [breachcheck](https://github.com/rry0ku/breachcheck): Single-file Bash CLI checking passwords against Have I Been Pwned via k-anonymity (5-character SHA1 or NTLM hash prefix with response padding) and zero plaintext transmission.
+- [FluxForm](https://github.com/rry0ku/fluxform): 100% offline Linux file converter built with Go and styled for GNOME Libadwaita for audio, video, images, documents, and archives.
 
-## Core Skills
+## Study Guides & Optional
 
-- Languages: Rust, Python, Bash / Shell, TypeScript, Go, C, Kotlin, SQL
-- Security & Networking: Linux, TCP/IP & Subnetting, Wireshark, Nmap, Hack The Box, Landlock / seccomp, OSINT, Metadata & Forensics
-- Tooling: Git, GitHub Actions, SQLite, FFmpeg, Hyprland / Wayland
+- [networking-from-scratch](https://github.com/rry0ku/networking-from-scratch): Comprehensive networking study notes covering OSI, TCP/IP, subnetting, DNS, DHCP, Wireshark, Nmap, and network security.
+- [linux-for-cybersecurity](https://github.com/rry0ku/linux-for-cybersecurity): Structured guide to Linux fundamentals for cybersecurity covering CLI, filesystem, permissions, processes, and networking.
+- [security.txt (RFC 9116)](https://rry0ku.github.io/.well-known/security.txt): Vulnerability disclosure contact details for rry0ku.github.io.
+- [Contact Email](mailto:ishmeet.cybersec@gmail.com): Direct email contact for Ishmeet (Discord: rry0ku).
