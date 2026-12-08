@@ -260,13 +260,17 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
 .about { padding: 80px 24px; }
 .about h2 { font-size: 40px; margin-bottom: 36px; }
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
-.panel { padding: 24px; font-size: 14px; line-height: 1.65; }
+.panel { padding: 24px; font-size: 14px; line-height: 1.65; transition: transform .16s ease, box-shadow .16s ease, background .16s ease; }
 .panel-outline { border: 2px solid var(--border-strong); background: var(--surface); }
 .panel-solid { background: var(--accent); color: #141414; font-weight: 500; border: 2px solid var(--border-strong); }
-.feature-card { border: 2px solid var(--border); background: var(--surface); padding: 24px; }
+.feature-card {
+  border: 2px solid var(--border); background: var(--surface); padding: 24px;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, background .16s ease;
+}
 .feature-icon {
   width: 40px; height: 40px; display: grid; place-items: center;
   background: var(--accent); color: #141414; margin-bottom: 14px; font-weight: 700;
+  transition: transform .16s ease, background .16s ease, color .16s ease;
 }
 .feature-card h3 { font-size: 18px; margin-bottom: 8px; }
 .feature-card p { color: var(--text-dim); font-size: 14px; line-height: 1.55; margin: 0; }
@@ -280,7 +284,10 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
   font-weight: 600; letter-spacing: .08em; margin-bottom: 12px;
 }
 .pills { display: flex; flex-wrap: wrap; gap: 10px; }
-.pill { border: 2px solid var(--border); padding: 8px 14px; font-size: 13px; }
+.pill {
+  border: 2px solid var(--border); padding: 8px 14px; font-size: 13px;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease, color .15s ease;
+}
 .pill-fill { background: var(--accent); color: #141414; border-color: var(--accent); font-weight: 600; }
 
 /* ---------- Projects ---------- */
@@ -311,6 +318,7 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
   font-size: 12px;
   color: var(--text-dim);
   letter-spacing: .08em;
+  transition: color .15s ease;
 }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag { border: 1px solid var(--border); font-size: 11px; padding: 4px 8px; text-transform: uppercase; }
@@ -547,11 +555,6 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
   border-color: #141414;
   box-shadow: 3px 3px 0 #141414;
 }
-[data-theme="light"] .hero-highlight:hover {
-  background: #fdfdf9;
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 #141414;
-}
 [data-theme="light"] .panel-outline,
 [data-theme="light"] .feature-card,
 [data-theme="light"] .project-card,
@@ -560,12 +563,6 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
 }
 [data-theme="light"] .feature-card {
   border-color: #141414;
-}
-[data-theme="light"] .project-card:hover,
-[data-theme="light"] .exp-card:hover {
-  background: var(--surface);
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 #141414;
 }
 [data-theme="light"] .icon-box {
   background: var(--surface);
@@ -592,6 +589,88 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
   color: var(--accent);
   border-color: #141414;
   box-shadow: 3px 3px 0 var(--accent);
+}
+
+/* ---------- Theme-specific card hover effects ---------- */
+@media (hover: hover) {
+  /* Dark mode: crisp lime brutalist offset shadow & surface lift */
+  [data-theme="dark"] .panel-outline:hover,
+  [data-theme="dark"] .project-card:hover,
+  [data-theme="dark"] .exp-card:hover {
+    background: #1a1a1a;
+    transform: translate(-3px, -3px);
+    box-shadow: 5px 5px 0 var(--accent);
+  }
+  [data-theme="dark"] .panel-solid:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 5px 5px 0 #f2f2f2;
+  }
+  [data-theme="dark"] .feature-card:hover {
+    background: #1a1a1a;
+    border-color: var(--accent);
+    transform: translate(-3px, -3px);
+    box-shadow: 4px 4px 0 rgba(198, 241, 53, 0.35);
+  }
+  [data-theme="dark"] .feature-card:hover .feature-icon {
+    transform: translate(2px, -2px);
+  }
+  [data-theme="dark"] .hero-highlight:hover {
+    background: #202020;
+    border-color: var(--accent);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--accent);
+  }
+  [data-theme="dark"] .project-card:hover .project-index {
+    color: var(--accent);
+  }
+  [data-theme="dark"] .pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+  [data-theme="dark"] .pill-fill:hover {
+    color: #141414;
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 #f2f2f2;
+  }
+
+  /* Light mode: editorial Swiss neo-brutalist ink shadow & inversion */
+  [data-theme="light"] .panel-outline:hover,
+  [data-theme="light"] .feature-card:hover,
+  [data-theme="light"] .project-card:hover,
+  [data-theme="light"] .exp-card:hover {
+    background: var(--surface);
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 #141414;
+  }
+  [data-theme="light"] .panel-solid:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0 #141414;
+  }
+  [data-theme="light"] .feature-card:hover .feature-icon {
+    background: #141414;
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+  [data-theme="light"] .hero-highlight:hover {
+    background: #ffffff;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #141414;
+  }
+  [data-theme="light"] .project-card:hover .project-index {
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+  [data-theme="light"] .pill:hover {
+    background: var(--accent);
+    color: #141414;
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0 #141414;
+  }
+  [data-theme="light"] .pill-fill:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 #141414;
+  }
 }
 
 /* ---------- Toast ---------- */
@@ -622,6 +701,7 @@ html[data-theme="light"] .btn-icon .icon-sun { display: none; }
 .reveal.visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
+  .panel:hover, .feature-card:hover, .project-card:hover, .exp-card:hover, .hero-highlight:hover, .pill:hover { transform: none !important; }
   html { scroll-behavior: auto; }
 }
 
