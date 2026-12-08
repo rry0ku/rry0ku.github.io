@@ -214,6 +214,8 @@ document.getElementById("backToTop")?.addEventListener("click", (e) => {
   let nodes = [];
   let packets = [];
   let pings = [];
+  let pinnedNodeIdx = -1;
+  let pinnedUntil = 0;
 
   function getPalette() {
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
@@ -355,6 +357,8 @@ document.getElementById("backToTop")?.addEventListener("click", (e) => {
         const d = Math.hypot(n.x - x, n.y - y);
         if (d < bestDist) { bestDist = d; nearest = idx; }
       });
+      pinnedNodeIdx = nearest;
+      pinnedUntil = performance.now() + 1600;
       dispatchFromNode(nearest, 3);
     }
   }
@@ -362,14 +366,38 @@ document.getElementById("backToTop")?.addEventListener("click", (e) => {
   canvas.addEventListener("pointerdown", (e) => {
     const rect = canvas.getBoundingClientRect();
     pointer.down = true;
+    pointer.active = true;
     pointer.x = e.clientX - rect.left;
     pointer.y = e.clientY - rect.top;
     triggerAction(pointer.x, pointer.y);
+    if (statusEl && e.pointerType === "touch") {
+      statusEl.textContent = mode === "glyph" ? "PULSE SENT" : `ROUTING ${nodes[pinnedNodeIdx]?.ip || ""}`;
+    }
   });
 
-  window.addEventListener("pointerup", () => {
+  // Multi-touch wave burst on phones/tablets
+  canvas.addEventListener("touchstart", (e) => {
+    if (e.touches.length <= 1) return;
+    const rect = canvas.getBoundingClientRect();
+    for (let i = 1; i < e.touches.length; i++) {
+      const t = e.touches[i];
+      triggerAction(t.clientX - rect.left, t.clientY - rect.top);
+    }
+  }, { passive: true });
+
+  const endPointer = (e) => {
     pointer.down = false;
-  });
+    if (e.pointerType === "touch" || e.pointerType === "pen") {
+      pointer.active = false;
+      if (statusEl) {
+        setTimeout(() => {
+          if (!pointer.active) statusEl.textContent = defaultStatus();
+        }, 900);
+      }
+    }
+  };
+  window.addEventListener("pointerup", endPointer);
+  window.addEventListener("pointercancel", endPointer);
 
   canvas.addEventListener("pointermove", (e) => {
     const rect = canvas.getBoundingClientRect();
@@ -381,9 +409,13 @@ document.getElementById("backToTop")?.addEventListener("click", (e) => {
       if (mode === "glyph") {
         const gx = String(Math.max(0, Math.floor(pointer.x / cellW))).padStart(2, "0");
         const gy = String(Math.max(0, Math.floor(pointer.y / cellH))).padStart(2, "0");
-        statusEl.textContent = `CELL ${gx}:${gy} · CLICK TO PULSE`;
+        statusEl.textContent = isTouch
+          ? `CELL ${gx}:${gy} · TAP TO PULSE`
+          : `CELL ${gx}:${gy} · CLICK TO PULSE`;
       } else {
-        statusEl.textContent = `PKTS ${String(packets.length).padStart(2, "0")} · CLICK TO ROUTE`;
+        statusEl.textContent = isTouch
+          ? `PKTS ${String(packets.length).padStart(2, "0")} · TAP TO ROUTE`
+          : `PKTS ${String(packets.length).padStart(2, "0")} · CLICK TO ROUTE`;
       }
     }
   });
@@ -453,7 +485,7 @@ document.getElementById("backToTop")?.addEventListener("click", (e) => {
       return w.r < w.maxR;
     });
 
-    ctx.font = '600 12px "JetBrains Mono", monospace';
+    ctx.font = `600 ${glyphFont}px "JetBrains Mono", monospace`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
@@ -537,7 +569,7 @@ document.getElementById("backToTop")?.addEventListener("click", (e) => {
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, width, height);
 
-    const linkDist = 118;
+    const linkDist = width < 420 ? 94 : 118;
 
     // Quiet ambient packet so the mesh feels alive
     if (!reducedMotion && tick % 95 === 0 && nodes.length > 2) {
@@ -649,13 +681,16 @@ document.getElementById("backToTop")?.addEventListener("click", (e) => {
       ctx.fillRect(n.x - sz / 2, n.y - sz / 2, sz, sz);
     });
 
-    // Live ephemeral IP:PORT tag on hovered node
-    if (hoveredIdx !== -1) {
-      const hn = nodes[hoveredIdx];
+    // Live ephemeral IP:PORT tag on hovered or tapped node
+    const activeNodeIdx = hoveredIdx !== -1
+      ? hoveredIdx
+      : (pinnedNodeIdx !== -1 && performance.now() < pinnedUntil ? pinnedNodeIdx : -1);
+    if (activeNodeIdx !== -1 && nodes[activeNodeIdx]) {
+      const hn = nodes[activeNodeIdx];
       ctx.font = '600 10px "JetBrains Mono", monospace';
       ctx.textAlign = "left";
       ctx.textBaseline = "bottom";
-      const lx = Math.min(width - 96, hn.x + 8);
+      const lx = Math.max(12, Math.min(width - 96, hn.x + 8));
       const ly = Math.max(18, hn.y - 6);
       ctx.fillStyle = pal.accent;
       ctx.fillText(hn.ip, lx, ly);
@@ -666,13 +701,25 @@ document.getElementById("backToTop")?.addEventListener("click", (e) => {
 
   let tick = 0;
   function loop() {
-    tick++;
-    if (mode === "glyph") drawGlyphFrame(tick);
-    else drawNetFrame(tick);
+    if (isVisible) {
+      tick++;
+      if (mode === "glyph") drawGlyphFrame(tick);
+      else drawNetFrame(tick);
+    }
     requestAnimationFrame(loop);
   }
 
+  if (statusEl) statusEl.textContent = defaultStatus();
   resize();
-  window.addEventListener("resize", resize);
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(resize).observe(canvas);
+  } else {
+    window.addEventListener("resize", resize);
+  }
+  if (typeof IntersectionObserver !== "undefined") {
+    new IntersectionObserver((entries) => {
+      isVisible = entries[0]?.isIntersecting ?? true;
+    }, { threshold: 0.01 }).observe(canvas);
+  }
   loop();
 })();
