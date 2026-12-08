@@ -44,7 +44,9 @@ function getSystemTheme() {
 
 function applyTheme(theme, persist = false) {
   document.documentElement.setAttribute("data-theme", theme);
-  if (themeToggle) themeToggle.textContent = theme === "dark" ? "☀" : "☾";
+  if (themeToggle) {
+    themeToggle.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  }
   if (persist) {
     try { localStorage.setItem("theme", theme); } catch {}
   }
@@ -182,6 +184,7 @@ document.getElementById("backToTop")?.addEventListener("click", (e) => {
   const statusEl = document.getElementById("widgetStatus");
   const modeBtns = document.querySelectorAll(".mode-btn");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isTouch = window.matchMedia("(pointer: coarse)").matches;
 
   const HEX = "0123456789ABCDEF";
   const CORE = "#+%@";
@@ -191,13 +194,15 @@ document.getElementById("backToTop")?.addEventListener("click", (e) => {
   let width = 0;
   let height = 0;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let isVisible = true;
 
   // Pointer state
   const pointer = { x: -999, y: -999, active: false, down: false };
 
   // Mode 1: 力 Hex Forcefield state
-  const cellW = 14;
-  const cellH = 16;
+  let cellW = 14;
+  let cellH = 16;
+  let glyphFont = 12;
   let cols = 0;
   let rows = 0;
   let mask = [];
@@ -245,6 +250,9 @@ document.getElementById("backToTop")?.addEventListener("click", (e) => {
   }
 
   function defaultStatus() {
+    if (isTouch) {
+      return mode === "glyph" ? "TAP / DRAG TO PULSE" : "TAP NODES TO ROUTE";
+    }
     return mode === "glyph" ? "HOVER TO WARP · CLICK TO PULSE" : "HOVER NODES · CLICK TO ROUTE";
   }
 
@@ -296,10 +304,10 @@ document.getElementById("backToTop")?.addEventListener("click", (e) => {
   }
 
   function initNodes() {
-    const count = 24;
+    const count = width < 420 ? 16 : 24;
     nodes = Array.from({ length: count }, (_, idx) => ({
-      x: 24 + Math.random() * Math.max(40, width - 48),
-      y: 24 + Math.random() * Math.max(40, height - 48),
+      x: 20 + Math.random() * Math.max(40, width - 40),
+      y: 20 + Math.random() * Math.max(40, height - 40),
       vx: (Math.random() - 0.5) * 0.42,
       vy: (Math.random() - 0.5) * 0.42,
       ip: `10.0.0.${idx + 1}:${PORTS[idx % PORTS.length]}`,
@@ -311,8 +319,14 @@ document.getElementById("backToTop")?.addEventListener("click", (e) => {
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    if (Math.round(rect.width) === Math.round(width) && Math.round(rect.height) === Math.round(height)) return;
     width = rect.width;
     height = rect.height;
+    const compact = width < 420;
+    cellW = compact ? 11 : 14;
+    cellH = compact ? 13 : 16;
+    glyphFont = compact ? 10 : 12;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
