@@ -1,0 +1,31 @@
+# rry0ku
+
+> Cybersecurity student focused on Linux, computer networking, security tooling, and offline-first software. Developer and maintainer of Veluna (VelunaHQ).
+
+rry0ku is a B.Tech Cybersecurity student (2025 — Present) building offline-first security utilities and cross-platform desktop software in Rust, Python, Bash, and Go. He practices offensive and defensive security labs on Hack The Box, publishes open-source cybersecurity study guides, and occasionally contributes to open-source projects such as [byto (PR #58)](https://github.com/OmarNaru1110/byto/pull/58) and [wl-screenrec](https://github.com/rry0ku/wl-screenrec).
+
+## Portfolio & Profiles
+
+- [Portfolio Homepage](https://rry0ku.github.io/): Personal portfolio of rry0ku covering skills, projects, background, and contact details.
+- [GitHub Profile (@rry0ku)](https://github.com/rry0ku): 35+ open-source repositories across Rust, Python, Bash, Go, and Linux security tooling.
+- [VelunaHQ Organization](https://github.com/velunahq): Open-source organization behind the Veluna music player ecosystem.
+
+## Flagship Project: Veluna
+
+- [Veluna Official Website](https://velunahq.github.io/): Official download and landing page for Veluna — an ad-free, zero-telemetry desktop music player built in Rust with 2,500+ downloads.
+- [Veluna Source Code](https://github.com/velunahq/veluna): Cross-platform Rust desktop music player with native libmpv playback, offline downloads, synced lyrics, local SQLite library, and Discord Rich Presence (74+ GitHub stars).
+- [Veluna Android](https://github.com/velunahq/veluna-android): Native Kotlin Android companion application for Veluna.
+
+## Security & Linux Projects
+
+- [ferrix-usb](https://github.com/rry0ku/ferrix-usb): Offline Rust vetting station for removable media entering air-gapped environments with zero-mount userspace FAT/exFAT inspection, Landlock/seccomp sandboxing, BadUSB detection, and Ed25519 custody manifests.
+- [breachcheck](https://github.com/rry0ku/breachcheck): Single-file Bash CLI checking passwords against Have I Been Pwned via k-anonymity (5-character SHA1 or NTLM hash prefix with response padding) and zero plaintext transmission.
+- [FluxForm](https://github.com/rry0ku/fluxform): 100% offline Linux file converter built with Go and styled for GNOME Libadwaita for audio, video, images, documents, and archives.
+- [wl-screenrec (Fork)](https://github.com/rry0ku/wl-screenrec): Fork of the zero-copy DMA-BUF Wayland screen recorder adding a native Rust GPUI studio frontend (`wl-screenrec-gui`) with live Wayland preview, in-canvas V4L2 webcam PiP, PipeWire per-app audio routing, instant replay buffer, system tray & cross-DE integration, Arch/DEB/RPM release packaging, and a [project website](https://rry0ku.github.io/wl-screenrec/).
+
+## Study Guides & Optional
+
+- [networking-from-scratch](https://github.com/rry0ku/networking-from-scratch): Comprehensive networking study notes covering OSI, TCP/IP, subnetting, DNS, DHCP, Wireshark, Nmap, and network security.
+- [linux-for-cybersecurity](https://github.com/rry0ku/linux-for-cybersecurity): Structured guide to Linux fundamentals for cybersecurity covering CLI, filesystem, permissions, processes, and networking.
+- [security.txt (RFC 9116)](https://rry0ku.github.io/.well-known/security.txt): Vulnerability disclosure contact details for rry0ku.github.io.
+- [Contact](https://rry0ku.github.io/#contact): Contact form and Discord (rry0ku).

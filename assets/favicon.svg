@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="力 logo">
+  <rect width="64" height="64" rx="12" fill="#141414"/>
+  <path d="M16 25 H48 L45.5 47.5 C45 50.5 43.2 52 40.5 52 L34.5 50.5" fill="none" stroke="#c6f135" stroke-width="6.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M32.5 13 C32 28 28 42 15.5 52" fill="none" stroke="#c6f135" stroke-width="6.2" stroke-linecap="square"/>
+</svg>
